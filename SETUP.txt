@@ -1,0 +1,58 @@
+========================================
+  SIMPLE EMAIL SETUP - 2 STEPS ONLY!
+========================================
+
+STEP 1: Configure Email (5 minutes)
+------------------------------------
+
+1. Open: C:\xampp\php\php.ini
+   Find [mail function] and change:
+   
+   SMTP=smtp.gmail.com
+   smtp_port=587
+   sendmail_from=your-email@gmail.com
+   sendmail_path="\"C:\xampp\sendmail\sendmail.exe\" -t"
+
+2. Open: C:\xampp\sendmail\sendmail.ini
+   Change these lines:
+   
+   smtp_server=smtp.gmail.com
+   smtp_port=587
+   auth_username=your-email@gmail.com
+   auth_password=your-gmail-app-password
+   force_sender=your-email@gmail.com
+
+3. Get Gmail App Password:
+   - Go to: https://myaccount.google.com/security
+   - Turn on "2-Step Verification"
+   - Click "App passwords"
+   - Generate password for "Mail"
+   - Copy and paste into sendmail.ini
+
+4. Restart Apache in XAMPP
+
+
+STEP 2: Test It!
+-----------------
+
+1. Open: http://localhost/webtech%20-%20Copy/showroom.html
+2. Select a car model
+3. Click "Request Quote"
+4. Enter your email: 71762305054@cit.edu.in
+5. Check your inbox!
+
+
+========================================
+  THAT'S IT! ONLY 2 STEPS!
+========================================
+
+Files:
+- send_quote.php  = Sends the email (simple!)
+- showroom.html   = Updated to use send_quote.php
+
+Your database (rollsroyce_db) is already working!
+
+Troubleshooting:
+- Email not received? Check spam folder
+- Still not working? Check: C:\xampp\sendmail\error.log
+- Need help? The error log tells you what's wrong
