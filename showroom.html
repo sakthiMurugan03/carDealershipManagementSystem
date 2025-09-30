@@ -1,0 +1,2539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rolls-Royce Motor Cars</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@100;200;300;400;500;600;700&display=swap');
+
+:root {
+    --rr-gold: #C9A961;
+    --rr-dark-gold: #B8932C;
+    --rr-cream: #F8F6F0;
+    --rr-deep-black: #0D0D0D;
+    --rr-charcoal: #1A1A1A;
+    --rr-silver: #E8E8E8;
+    --rr-platinum: #F5F5F5;
+    --rr-burgundy: #8B1538;
+    --rr-navy: #1B2951;
+    --rr-shadow: rgba(0, 0, 0, 0.15);
+    --rr-shadow-light: rgba(0, 0, 0, 0.05);
+    --rr-glow: rgba(201, 169, 97, 0.2);
+    --rr-border: rgba(201, 169, 97, 0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+::selection {
+    background: var(--rr-gold);
+    color: white;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    line-height: 1.6;
+    color: var(--rr-charcoal);
+    overflow-x: hidden;
+    background: var(--rr-cream);
+    scroll-behavior: smooth;
+    font-weight: 300;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--rr-cream);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--rr-gold), var(--rr-dark-gold));
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, var(--rr-dark-gold), var(--rr-gold));
+}
+
+/* Header */
+.header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(13, 13, 13, 0.95);
+    backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid var(--rr-border);
+    padding: 25px 80px;
+    z-index: 1000;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.1);
+}
+
+.header.scrolled {
+    padding: 20px 80px;
+    background: rgba(13, 13, 13, 0.98);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.15);
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 600;
+    color: var(--rr-gold);
+    letter-spacing: 6px;
+    cursor: pointer;
+    text-shadow: 0 2px 12px rgba(201, 169, 97, 0.4);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    text-transform: uppercase;
+}
+
+.logo::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--rr-gold), var(--rr-dark-gold));
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.logo:hover::after {
+    width: 100%;
+}
+
+.logo:hover {
+    color: #E6D08A;
+    text-shadow: 0 4px 20px rgba(201, 169, 97, 0.6);
+    transform: translateY(-1px);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 50px;
+    align-items: center;
+}
+
+.nav-links a {
+    color: var(--rr-silver);
+    text-decoration: none;
+    font-weight: 300;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    position: relative;
+    padding: 12px 0;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+}
+
+.nav-links a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -10px;
+    right: -10px;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent, rgba(201, 169, 97, 0.05), transparent);
+    border-radius: 4px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.nav-links a:hover::before {
+    opacity: 1;
+}
+
+.nav-links a:hover {
+    color: var(--rr-gold);
+    transform: translateY(-2px);
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--rr-gold);
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.menu-btn, .find-dealer, .load-config-btn {
+    color: var(--rr-silver);
+    text-decoration: none;
+    font-weight: 400;
+    font-size: 14px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    border: 1.5px solid rgba(201, 169, 97, 0.3);
+    border-radius: 2px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    background: transparent;
+    margin-left: 15px;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+}
+
+.menu-btn::before,
+.find-dealer::before,
+.load-config-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(201, 169, 97, 0.1), transparent);
+    transition: left 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.menu-btn:hover::before,
+.find-dealer:hover::before,
+.load-config-btn:hover::before {
+    left: 100%;
+}
+
+.find-dealer:hover, .load-config-btn:hover, .menu-btn:hover {
+    background: var(--rr-gold);
+    color: var(--rr-deep-black);
+    border-color: var(--rr-gold);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(201, 169, 97, 0.3);
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    /* background: linear-gradient(135deg, rgba(13, 13, 13, 0.7), rgba(26, 26, 26, 0.8)),
+                url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgICAgMCAgIDAwMDBAYEBAQEBAgGBgUGCQgKCgkICQkKDA8MCgsOCwkJDRENDg8QEBEQCgwSExIQEw8QEBD/2wBDAQMDAwQDBAgEBAgQCwkLEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBD/wAARCAEsAZADASIAAhEBAxEB/8QAHQABAAICAwEBAAAAAAAAAAAAAAYHBAUIAwkCAf/EAEkQAAEDAwIEBAMFBgQEBQMFAQECAwQFESEGBzFBYQgScVETIoEJFDKRoSNCUmKxwSQzcuEVQ4KSohZTwtHwJTRzFxglstLx/8oADAMBAAIRAxEAPwD7UwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA') center/cover;*/
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+    object-fit: cover;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(13, 13, 13, 0.6), rgba(26, 26, 26, 0.7));
+    z-index: 1;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M0 0L50 50L0 100M50 0L100 50L50 100" stroke="rgba(201,169,97,0.03)" stroke-width="0.3" fill="none"/></svg>');
+    animation: float 25s infinite linear;
+}
+
+@keyframes float {
+    0% { transform: translateX(-200px) translateY(-200px); }
+    100% { transform: translateX(200px) translateY(200px); }
+}
+
+.hero-content {
+    z-index: 2;
+    position: relative;
+    max-width: 900px;
+    padding: 0 40px;
+}
+
+.hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 6vw, 7rem);
+    font-weight: 400;
+    margin-bottom: 30px;
+    letter-spacing: 4px;
+    animation: slideUp 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    line-height: 1.1;
+}
+
+.hero .subtitle {
+    font-size: 18px;
+    font-weight: 300;
+    letter-spacing: 3px;
+    margin-bottom: 50px;
+    opacity: 0.95;
+    animation: slideUp 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.2s both;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    text-transform: uppercase;
+    color: var(--rr-silver);
+}
+
+.cta-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 50px;
+    background: linear-gradient(135deg, var(--rr-gold), var(--rr-dark-gold));
+    color: var(--rr-deep-black);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-radius: 0;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: slideUp 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.4s both;
+    box-shadow: 0 15px 40px rgba(201, 169, 97, 0.2);
+    cursor: pointer;
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.6s ease;
+}
+
+.cta-button:hover::before {
+    left: 100%;
+}
+
+.cta-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 25px 50px rgba(201, 169, 97, 0.4);
+    background: linear-gradient(135deg, #E6D08A, var(--rr-gold));
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Models Section */
+.models-section {
+    padding: 120px 80px;
+    background: linear-gradient(180deg, var(--rr-cream), #FFFFFF);
+    position: relative;
+}
+
+.models-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--rr-border), transparent);
+}
+
+.section-title {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 400;
+    letter-spacing: 3px;
+    margin-bottom: 100px;
+    color: var(--rr-charcoal);
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--rr-gold), var(--rr-dark-gold));
+}
+
+.models-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 60px;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.model-card {
+    background: #FFFFFF;
+    border-radius: 0;
+    overflow: hidden;
+    box-shadow: 0 20px 60px var(--rr-shadow-light);
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    position: relative;
+    border: 1px solid rgba(201, 169, 97, 0.1);
+}
+
+.model-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, transparent, rgba(201, 169, 97, 0.03));
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: 1;
+}
+
+.model-card:hover::before {
+    opacity: 1;
+}
+
+.model-card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.15);
+    border-color: rgba(201, 169, 97, 0.3);
+}
+
+.model-image {
+    height: 300px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #f8f8f8, #e8e8e8);
+}
+
+.car-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.model-card:hover .car-image {
+    transform: scale(1.08);
+}
+
+.model-name-overlay {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 500;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+    letter-spacing: 3px;
+    color: white;
+    text-transform: uppercase;
+    z-index: 2;
+}
+
+.model-info {
+    padding: 40px;
+    position: relative;
+    z-index: 2;
+}
+
+.model-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 500;
+    margin-bottom: 20px;
+    color: var(--rr-charcoal);
+    letter-spacing: 1px;
+}
+
+.model-description {
+    color: #666;
+    line-height: 1.8;
+    margin-bottom: 25px;
+    font-size: 15px;
+    font-weight: 300;
+}
+
+.model-price {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--rr-gold);
+    letter-spacing: 1px;
+}
+
+/* Configuration Section */
+.config-section {
+    display: none;
+    padding: 120px 80px;
+    background: linear-gradient(135deg, var(--rr-deep-black), var(--rr-charcoal));
+    color: white;
+    min-height: 100vh;
+    position: relative;
+}
+
+.config-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="1" fill="rgba(201,169,97,0.02)"/></svg>');
+    opacity: 0.3;
+}
+
+.config-container {
+    max-width: 1600px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 80px;
+    position: relative;
+    z-index: 1;
+}
+
+.config-sidebar {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(201, 169, 97, 0.1);
+    border-radius: 0;
+    padding: 40px;
+    height: fit-content;
+    position: sticky;
+    top: 140px;
+}
+
+.config-options {
+    list-style: none;
+}
+
+.config-options li {
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(201, 169, 97, 0.1);
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    letter-spacing: 2px;
+    font-size: 14px;
+    font-weight: 300;
+    text-transform: uppercase;
+    position: relative;
+}
+
+.config-options li::before {
+    content: '';
+    position: absolute;
+    left: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 1px;
+    background: var(--rr-gold);
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.config-options li:hover::before,
+.config-options li.active::before {
+    width: 20px;
+}
+
+.config-options li:hover,
+.config-options li.active {
+    color: var(--rr-gold);
+    padding-left: 15px;
+}
+
+.config-main {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(201, 169, 97, 0.1);
+    border-radius: 0;
+    padding: 50px;
+}
+
+.car-preview {
+    height: 450px;
+    background: linear-gradient(135deg, var(--rr-gold), var(--rr-dark-gold));
+    border-radius: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 50px;
+    color: var(--rr-deep-black);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 400;
+    letter-spacing: 3px;
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.car-preview::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transform: rotate(45deg);
+    transition: transform 0.6s ease;
+}
+
+.car-preview:hover::before {
+    transform: rotate(45deg) translate(50px, 50px);
+}
+
+.config-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+.control-group {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(201, 169, 97, 0.1);
+    padding: 30px;
+    border-radius: 0;
+    transition: all 0.3s ease;
+}
+
+.control-group:hover {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(201, 169, 97, 0.2);
+}
+
+.control-group h3 {
+    margin-bottom: 20px;
+    color: var(--rr-gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+.color-options {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.color-option {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.color-option:hover {
+    border-color: var(--rr-gold);
+    transform: scale(1.15) translateY(-3px);
+    box-shadow: 0 12px 35px rgba(201, 169, 97, 0.3);
+}
+
+.color-option.selected {
+    border-color: var(--rr-gold);
+    transform: scale(1.1);
+    box-shadow: 0 0 0 4px rgba(201, 169, 97, 0.2);
+}
+
+.color-option.selected::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.color-option.red { 
+    background: linear-gradient(135deg, #DC143C, #B91C1C); 
+}
+.color-option.blue { 
+    background: linear-gradient(135deg, #1E3A8A, #1D4ED8); 
+}
+.color-option.black { 
+    background: linear-gradient(135deg, #000000, #1F2937); 
+}
+.color-option.white { 
+    background: linear-gradient(135deg, #FFFFFF, #F3F4F6); 
+}
+.color-option.silver { 
+    background: linear-gradient(135deg, #94A3B8, #CBD5E1); 
+}
+
+.config-select {
+    width: 100%;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+    border: 1px solid rgba(201, 169, 97, 0.2);
+    border-radius: 0;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.config-select:hover,
+.config-select:focus {
+    border-color: var(--rr-gold);
+    background: rgba(255, 255, 255, 0.08);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(201, 169, 97, 0.1);
+}
+
+.config-select option {
+    background: var(--rr-charcoal);
+    color: white;
+    padding: 10px;
+}
+
+.config-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: white;
+    cursor: pointer;
+    padding: 12px 0;
+    transition: all 0.3s ease;
+}
+
+.config-checkbox:hover {
+    color: var(--rr-gold);
+}
+
+.config-checkbox input[type="checkbox"] {
+    margin: 0;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: var(--rr-gold);
+}
+
+.action-buttons {
+    text-align: center;
+    margin-top: 50px;
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+}
+
+.action-button {
+    background: linear-gradient(135deg, var(--rr-gold), var(--rr-dark-gold));
+    color: var(--rr-deep-black);
+    border: none;
+    padding: 18px 45px;
+    border-radius: 0;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 15px 40px rgba(201, 169, 97, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.action-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.6s ease;
+}
+
+.action-button:hover::before {
+    left: 100%;
+}
+
+.action-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 25px 50px rgba(201, 169, 97, 0.4);
+    background: linear-gradient(135deg, #E6D08A, var(--rr-gold));
+}
+
+.action-button.secondary {
+    background: transparent;
+    color: var(--rr-gold);
+    border: 2px solid var(--rr-gold);
+}
+
+.action-button.secondary:hover {
+    background: var(--rr-gold);
+    color: var(--rr-deep-black);
+}
+
+.action-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.price-display {
+    margin-top: 50px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(201, 169, 97, 0.2);
+}
+
+.price-display h4 {
+    color: var(--rr-gold);
+    margin-bottom: 15px;
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.price-display .total-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.price-breakdown {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #94a3b8;
+    line-height: 1.6;
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(13, 13, 13, 0.95);
+    backdrop-filter: blur(8px);
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-content {
+    background: linear-gradient(135deg, var(--rr-charcoal), var(--rr-deep-black));
+    margin: 8% auto;
+    padding: 50px;
+    border-radius: 0;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+    color: white;
+    text-align: center;
+    border: 1px solid rgba(201, 169, 97, 0.2);
+    animation: slideInModal 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+@keyframes slideInModal {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dealer-modal-content {
+    width: 95%;
+    max-width: 1200px;
+    max-height: 85vh;
+    overflow-y: auto;
+    margin: 3% auto;
+}
+
+.dealer-search {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.dealer-search input,
+.dealer-search select {
+    flex: 1;
+    min-width: 250px;
+    padding: 15px 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(201, 169, 97, 0.3);
+    border-radius: 0;
+    color: white;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.dealer-search input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.dealer-search input:focus,
+.dealer-search select:focus {
+    outline: none;
+    border-color: var(--rr-gold);
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 0 2px rgba(201, 169, 97, 0.1);
+}
+
+.dealer-search select option {
+    background: var(--rr-charcoal);
+    color: white;
+    padding: 12px;
+}
+
+.dealer-search button {
+    padding: 15px 35px;
+    background: linear-gradient(135deg, var(--rr-gold), var(--rr-dark-gold));
+    border: none;
+    border-radius: 0;
+    color: var(--rr-deep-black);
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 15px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.dealer-search button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.6s ease;
+}
+
+.dealer-search button:hover::before {
+    left: 100%;
+}
+
+.dealer-search button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(201, 169, 97, 0.4);
+    background: linear-gradient(135deg, #E6D08A, var(--rr-gold));
+}
+
+.dealer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.dealer-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(201, 169, 97, 0.2);
+    border-radius: 0;
+    padding: 30px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.dealer-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(201, 169, 97, 0.05), transparent);
+    transition: left 0.6s ease;
+}
+
+.dealer-card:hover::before {
+    left: 100%;
+}
+
+.dealer-card:hover {
+    background: rgba(255, 255, 255, 0.05);
+    transform: translateY(-5px);
+    border-color: rgba(201, 169, 97, 0.4);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.dealer-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--rr-gold);
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.dealer-info {
+    color: #94a3b8;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.dealer-info strong {
+    color: white;
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.dealer-badges {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.dealer-badge {
+    background: rgba(201, 169, 97, 0.15);
+    color: var(--rr-gold);
+    padding: 6px 12px;
+    border-radius: 0;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border: 1px solid rgba(201, 169, 97, 0.3);
+    transition: all 0.3s ease;
+}
+
+.dealer-badge:hover {
+    background: rgba(201, 169, 97, 0.25);
+    border-color: var(--rr-gold);
+}
+
+.dealer-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.dealer-btn {
+    flex: 1;
+    padding: 12px 18px;
+    border: 1px solid rgba(201, 169, 97, 0.3);
+    border-radius: 0;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+    font-size: 13px;
+    text-decoration: none;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 400;
+    position: relative;
+    overflow: hidden;
+}
+
+.dealer-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(201, 169, 97, 0.1), transparent);
+    transition: left 0.6s ease;
+}
+
+.dealer-btn:hover::before {
+    left: 100%;
+}
+
+.dealer-btn:hover {
+    background: rgba(201, 169, 97, 0.1);
+    border-color: var(--rr-gold);
+    color: var(--rr-gold);
+    transform: translateY(-2px);
+}
+
+.dealer-distance {
+    color: var(--rr-gold);
+    font-weight: 600;
+    font-size: 14px;
+    margin-top: 10px;
+    text-align: right;
+}
+
+.no-dealers {
+    text-align: center;
+    color: #94a3b8;
+    padding: 60px;
+    font-style: italic;
+    font-size: 16px;
+}
+
+.modal h3 {
+    margin-bottom: 25px;
+    color: var(--rr-gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.modal input {
+    width: 100%;
+    padding: 18px 20px;
+    margin: 15px 0;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(201, 169, 97, 0.3);
+    border-radius: 0;
+    color: white;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.modal input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.modal input:focus {
+    outline: none;
+    border-color: var(--rr-gold);
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 0 2px rgba(201, 169, 97, 0.1);
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 20px;
+    margin-top: 30px;
+    justify-content: center;
+}
+
+.modal-btn {
+    flex: 1;
+    max-width: 200px;
+    padding: 15px 25px;
+    border: none;
+    border-radius: 0;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.modal-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transition: left 0.6s ease;
+}
+
+.modal-btn:hover::before {
+    left: 100%;
+}
+
+.modal-btn.primary {
+    background: linear-gradient(135deg, var(--rr-gold), var(--rr-dark-gold));
+    color: var(--rr-deep-black);
+}
+
+.modal-btn.primary:hover {
+    background: linear-gradient(135deg, #E6D08A, var(--rr-gold));
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(201, 169, 97, 0.3);
+}
+
+.modal-btn.secondary {
+    background: transparent;
+    color: var(--rr-gold);
+    border: 2px solid var(--rr-gold);
+}
+
+.modal-btn.secondary:hover {
+    background: var(--rr-gold);
+    color: var(--rr-deep-black);
+    transform: translateY(-2px);
+}
+
+/* Footer */
+.footer {
+    background: linear-gradient(135deg, var(--rr-deep-black), var(--rr-charcoal));
+    color: white;
+    padding: 80px 80px 40px;
+    text-align: center;
+    border-top: 1px solid rgba(201, 169, 97, 0.2);
+    position: relative;
+}
+
+.footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--rr-gold), transparent);
+}
+
+.footer-content {
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    position: relative;
+    padding: 10px 0;
+}
+
+.footer-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--rr-gold);
+    transition: width 0.4s ease;
+}
+
+.footer-links a:hover::after {
+    width: 100%;
+}
+
+.footer-links a:hover {
+    color: var(--rr-gold);
+    transform: translateY(-2px);
+}
+
+.footer p {
+    color: #666;
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-top: 30px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(201, 169, 97, 0.1);
+}
+
+/* Hide sections initially */
+.models-section, .config-section {
+    display: none;
+}
+
+.models-section.active, .config-section.active {
+    display: block;
+}
+
+/* Advanced Hover Effects */
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.shimmer-effect::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    animation: shimmer 2s infinite;
+}
+
+/* Luxury Loading Animation */
+@keyframes luxury-pulse {
+    0%, 100% { 
+        box-shadow: 0 0 0 0 rgba(201, 169, 97, 0.4);
+    }
+    50% { 
+        box-shadow: 0 0 0 10px rgba(201, 169, 97, 0);
+    }
+}
+
+.luxury-pulse {
+    animation: luxury-pulse 2s infinite;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .header {
+        padding: 20px 40px;
+    }
+    
+    .models-section, .config-section {
+        padding: 80px 40px;
+    }
+    
+    .config-container {
+        grid-template-columns: 300px 1fr;
+        gap: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+        padding: 15px 20px;
+    }
+
+    .nav {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .logo {
+        font-size: 28px;
+        letter-spacing: 3px;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.5rem, 8vw, 4rem);
+    }
+
+    .hero .subtitle {
+        font-size: 16px;
+        letter-spacing: 2px;
+    }
+
+    .models-section, .config-section {
+        padding: 60px 20px;
+    }
+
+    .section-title {
+        font-size: clamp(2rem, 6vw, 3rem);
+        margin-bottom: 60px;
+    }
+
+    .models-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .config-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .config-sidebar {
+        position: relative;
+        top: auto;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .action-button {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .modal-content {
+        width: 95%;
+        margin: 10% auto;
+        padding: 30px;
+    }
+
+    .dealer-search {
+        flex-direction: column;
+    }
+
+    .dealer-search input,
+    .dealer-search select {
+        min-width: 100%;
+    }
+
+    .dealer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dealer-actions {
+        flex-wrap: wrap;
+    }
+
+    .dealer-btn {
+        min-width: calc(50% - 6px);
+    }
+
+    .footer {
+        padding: 60px 20px 30px;
+    }
+
+    .footer-links {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero {
+        padding: 0 20px;
+    }
+    
+    .cta-button {
+        padding: 16px 35px;
+        font-size: 14px;
+    }
+    
+    .model-info {
+        padding: 25px;
+    }
+    
+    .config-main {
+        padding: 30px;
+    }
+    
+    .car-preview {
+        height: 300px;
+        font-size: 2rem;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="menu-btn" onclick="showSection('home')">☰ HOME</div>
+            <div class="logo" onclick="showSection('home')">Rolls-Royce</div>
+            <div style="display: flex; align-items: center;">
+                <button class="load-config-btn" onclick="openLoadModal()">LOAD CONFIG.</button>
+                <div class="find-dealer" onclick="openDealerModal()">🔍 FIND A DEALER</div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Load Configuration Modal -->
+    <div id="loadModal" class="modal">
+        <div class="modal-content">
+            <h3>LOAD CONFIGURATION</h3>
+            <p style="margin-bottom: 20px; color: #94a3b8;">Enter your configuration reference ID to load your saved settings.</p>
+            <input type="text" id="configIdInput" placeholder="Enter Configuration ID (e.g., RR_CONFIG_...)">
+            <div class="modal-buttons">
+                <button class="modal-btn primary" onclick="loadConfiguration()">LOAD</button>
+                <button class="modal-btn secondary" onclick="closeLoadModal()">CANCEL</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dealer Locator Modal -->
+    <div id="dealerModal" class="modal">
+        <div class="modal-content dealer-modal-content">
+            <h3>FIND A ROLLS-ROYCE DEALER</h3>
+            <p style="margin-bottom: 20px; color: #94a3b8;">Locate your nearest authorized Rolls-Royce Motor Cars dealer for sales, service, and consultation.</p>
+            
+            <div class="dealer-search">
+                <input type="text" id="dealerLocation" placeholder="Enter city, postcode, or address">
+                <select id="dealerService">
+                    <option value="all">All Services</option>
+                    <option value="sales">New Car Sales</option>
+                    <option value="service">Service & Maintenance</option>
+                    <option value="parts">Genuine Parts</option>
+                    <option value="bodyshop">Bodyshop</option>
+                    <option value="bespoke">Bespoke Commissioning</option>
+                </select>
+                <button onclick="searchDealers()">🔍 SEARCH</button>
+            </div>
+
+            <div id="dealerResults">
+                <!-- Dealer results will be populated here -->
+            </div>
+            
+            <div class="modal-buttons" style="margin-top: 30px;">
+                <button class="modal-btn secondary" onclick="closeDealerModal()">CLOSE</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <video autoplay muted loop playsinline class="hero-video">
+            <source src="images/vid1.mp4" type="video/mp4">
+        </video>
+        <div class="hero-content">
+            <p class="subtitle">ROLLS-ROYCE MOTOR CARS PRESENTS</p>
+            <h1>SILENCE. POWER. PRESENCE.</h1>
+            <button class="cta-button" onclick="showSection('models')">DISCOVER MORE</button>
+        </div>
+    </section>
+
+    <!-- Models Section -->
+    <section class="models-section" id="models">
+        <h2 class="section-title">CHOOSE YOUR MODEL</h2>
+        <div class="models-grid">
+
+            <!-- Phantom -->
+            <div class="model-card" onclick="selectModel('phantom', 363600)">
+                <div class="model-image">
+                    <img src="images/ph.avif" alt="Rolls-Royce Phantom" class="car-image">
+                    <div class="model-name-overlay">PHANTOM</div>
+                </div>
+                <div class="model-info">
+                    <h3 class="model-name">PHANTOM</h3>
+                    <p class="model-description">
+                        The pinnacle of luxury and craftsmanship. Every Phantom is a masterpiece of automotive artistry.
+                    </p>
+                    <p class="model-price">From £363,600</p>
+                </div>
+            </div>
+
+            <!-- Phantom Extended -->
+            <div class="model-card" onclick="selectModel('phantom-extended', 395800)">
+                <div class="model-image">
+                    <img src="images/extend.avif" alt="Rolls-Royce Phantom Extended" class="car-image">
+                    <div class="model-name-overlay">PHANTOM EXTENDED</div>
+                </div>
+                <div class="model-info">
+                    <h3 class="model-name">PHANTOM EXTENDED</h3>
+                    <p class="model-description">
+                        Enhanced with additional rear space for the ultimate in passenger comfort and luxury.
+                    </p>
+                    <p class="model-price">From £395,800</p>
+                </div>
+            </div>
+
+            <!-- Spectre -->
+            <div class="model-card" onclick="selectModel('spectre', 330000)">
+                <div class="model-image">
+                    <img src="images/specRR.jpg" alt="Rolls-Royce Spectre" class="car-image">
+                    <div class="model-name-overlay">SPECTRE</div>
+                </div>
+                <div class="model-info">
+                    <h3 class="model-name">SPECTRE</h3>
+                    <p class="model-description">
+                        The first fully electric Rolls-Royce. Silent running with uncompromising luxury.
+                    </p>
+                    <p class="model-price">From £330,000</p>
+                </div>
+            </div>
+
+            <!-- Ghost -->
+            <div class="model-card" onclick="selectModel('ghost', 285000)">
+                <div class="model-image">
+                    <img src="images/ghost2.jpg" alt="Rolls-Royce Ghost Series II" class="car-image">
+                    <div class="model-name-overlay">GHOST SERIES II</div>
+                </div>
+                <div class="model-info">
+                    <h3 class="model-name">GHOST SERIES II</h3>
+                    <p class="model-description">
+                        Refined elegance meets dynamic performance in perfect harmony.
+                    </p>
+                    <p class="model-price">From £285,000</p>
+                </div>
+            </div>
+
+            <!-- Cullinan -->
+            <div class="model-card" onclick="selectModel('cullinan', 295000)">
+                <div class="model-image">
+                    <img src="images/cullinian2.jpg" alt="Rolls-Royce Cullinan" class="car-image">
+                    <div class="model-name-overlay">CULLINAN</div>
+                </div>
+                <div class="model-info">
+                    <h3 class="model-name">CULLINAN SERIES II</h3>
+                    <p class="model-description">
+                        The world's most luxurious SUV. Uncompromising luxury meets all-terrain capability.
+                    </p>
+                    <p class="model-price">From £295,000</p>
+                </div>
+            </div>
+
+            <!-- Black Badge -->
+            <div class="model-card" onclick="selectModel('black-badge', 320000)">
+                <div class="model-image">
+                    <img src="images/black.webp" alt="Rolls-Royce Black Badge" class="car-image">
+                    <div class="model-name-overlay">BLACK BADGE</div>
+                </div>
+                <div class="model-info">
+                    <h3 class="model-name">BLACK BADGE</h3>
+                    <p class="model-description">
+                        The alter ego of Rolls-Royce. Dark, powerful, and rebellious luxury.
+                    </p>
+                    <p class="model-price">From £320,000</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Configuration Section -->
+    <section class="config-section" id="configure">
+        <h2 class="section-title" style="color:#E6D08A;">CONFIGURE YOUR ROLLS-ROYCE</h2>
+        <div class="config-container">
+            <div class="config-sidebar">
+                <h3 style="margin-bottom: 20px; color: #8B5CF6;">OPTIONS</h3>
+                <ul class="config-options">
+                    <li class="active" onclick="showConfigPanel('exterior')">EXTERIOR</li>
+                    <li onclick="showConfigPanel('interior')">INTERIOR</li>
+                    <li onclick="showConfigPanel('wheels')">WHEELS</li>
+                    <li onclick="showConfigPanel('engine')">ENGINE</li>
+                    <li onclick="showConfigPanel('technology')">TECHNOLOGY</li>
+                    <li onclick="showConfigPanel('bespoke')">BESPOKE</li>
+                </ul>
+
+                <div class="price-display">
+                    <h4>ESTIMATED PRICE</h4>
+                    <div class="total-price" id="totalPrice">£363,600</div>
+                    <div class="price-breakdown" id="priceBreakdown">
+                        Base Price: £363,600<br>
+                        Options: £0
+                    </div>
+                </div>
+            </div>
+
+            <div class="config-main">
+                <div class="car-preview" id="carPreview">
+                    <span id="selectedModel">PHANTOM</span>
+                </div>
+
+                <div class="config-controls" id="configControls">
+                    <!-- Dynamic content will be loaded here -->
+                </div>
+
+                <div class="action-buttons">
+                    <button class="action-button" onclick="saveConfiguration()" id="saveBtn">SAVE CONFIGURATION</button>
+                    <button class="action-button secondary" onclick="requestQuote()" id="quoteBtn">REQUEST QUOTE</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="https://www.rolls-roycemotorcars.com/en_GB/information/privacy-policy.html">Privacy Policy</a>
+                <a href="https://www.rolls-roycemotorcars.com/en_GB/information/legal-information.html">Terms of Service</a>
+                <a href="https://www.rolls-roycemotorcars.com/en_GB/information/contact-rolls-royce.html">Contact Us</a>
+                <a href="https://www.rolls-roycemotorcars.com/en_GB/information/careers.html">Careers</a>
+                <a href="https://www.rolls-roycemotorcars.com/en_GB/ownership/whispers.html">News</a>
+                <a href="https://www.press.rolls-roycemotorcars.com/rolls-royce-motor-cars-pressclub">Investor Relations</a>
+            </div>
+            <p>&copy; 2025 Rolls-Royce Motor Cars. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Global configuration state
+        let currentConfig = {
+            model: 'phantom',
+            basePrice: 363600,
+            color: 'red',
+            options: {},
+            totalPrice: 363600
+        };
+
+        // Sample dealer data
+        const dealerData = [
+            {
+                id: 1,
+                name: "Rolls-Royce Motor Cars London",
+                address: "15 Berkeley Square, Mayfair, London W1J 6EH",
+                phone: "+44 20 7499 8906",
+                email: "london@rolls-roycemotorcars.com",
+                services: ["sales", "service", "parts", "bodyshop", "bespoke"],
+                badges: ["Flagship Dealer", "Bespoke Atelier", "Heritage Collection"],
+                hours: "Mon-Sat: 9:00-18:00, Sun: 11:00-17:00",
+                distance: 0.5,
+                website: "https://www.rolls-roycemotorcars.com/london"
+            },
+            {
+                id: 2,
+                name: "H.R. Owen Rolls-Royce",
+                address: "Rolls-Royce Park Lane, London W1K 6LD",
+                phone: "+44 20 7016 0090",
+                email: "parklane@hrowen.co.uk",
+                services: ["sales", "service", "parts"],
+                badges: ["Authorized Dealer", "Service Excellence"],
+                hours: "Mon-Fri: 9:00-18:00, Sat: 9:00-17:00",
+                distance: 1.2,
+                website: "https://www.hrowen.co.uk/rolls-royce"
+            },
+            {
+                id: 3,
+                name: "Rolls-Royce Motor Cars Manchester",
+                address: "Wilmslow Road, Didsbury, Manchester M20 5PG",
+                phone: "+44 161 955 5050",
+                email: "manchester@rolls-roycemotorcars.com",
+                services: ["sales", "service", "parts", "bodyshop"],
+                badges: ["Regional Hub", "Certified Service"],
+                hours: "Mon-Sat: 9:00-18:00",
+                distance: 2.8,
+                website: "https://www.rolls-roycemotorcars.com/manchester"
+            },
+            {
+                id: 4,
+                name: "Sytner Rolls-Royce Birmingham",
+                address: "Stratstone Way, Birmingham B37 7HZ",
+                phone: "+44 121 717 5555",
+                email: "birmingham@sytner.co.uk",
+                services: ["sales", "service", "parts"],
+                badges: ["Authorized Dealer"],
+                hours: "Mon-Sat: 9:00-18:00, Sun: 10:00-16:00",
+                distance: 4.1,
+                website: "https://www.sytner.co.uk/rolls-royce"
+            },
+            {
+                id: 5,
+                name: "Rolls-Royce Motor Cars Edinburgh",
+                address: "Ocean Drive, Leith, Edinburgh EH6 6JJ",
+                phone: "+44 131 555 7777",
+                email: "edinburgh@rolls-roycemotorcars.com",
+                services: ["sales", "service", "parts", "bespoke"],
+                badges: ["Scottish Heritage Dealer", "Bespoke Services"],
+                hours: "Mon-Fri: 9:00-18:00, Sat: 9:00-17:00",
+                distance: 5.5,
+                website: "https://www.rolls-roycemotorcars.com/edinburgh"
+            },
+            {
+                id: 6,
+                name: "Jack Barclay Rolls-Royce",
+                address: "18 Berkeley Square, London W1J 8ED",
+                phone: "+44 20 7629 6913",
+                email: "rolls-royce@jackbarclay.co.uk",
+                services: ["sales", "service", "parts", "bodyshop", "bespoke"],
+                badges: ["Historic Dealer", "Bespoke Atelier", "Vintage Specialist"],
+                hours: "Mon-Sat: 9:00-18:00",
+                distance: 0.3,
+                website: "https://www.jackbarclay.co.uk"
+            }
+        ];
+
+        let filteredDealers = [...dealerData];
+
+        // Car color gradients
+        const carColors = {
+            red: 'linear-gradient(45deg, #dc2626, #ef4444)',
+            blue: 'linear-gradient(45deg, #1e40af, #3b82f6)',
+            black: 'linear-gradient(45deg, #111827, #374151)',
+            white: 'linear-gradient(45deg, #f8fafc, #e2e8f0)',
+            silver: 'linear-gradient(45deg, #64748b, #94a3b8)'
+        };
+
+        // Dealer Modal Functions
+        function openDealerModal() {
+            document.getElementById('dealerModal').style.display = 'block';
+            displayDealers(filteredDealers);
+        }
+
+        function closeDealerModal() {
+            document.getElementById('dealerModal').style.display = 'none';
+            document.getElementById('dealerLocation').value = '';
+            document.getElementById('dealerService').value = 'all';
+            filteredDealers = [...dealerData];
+        }
+
+        function searchDealers() {
+            const location = document.getElementById('dealerLocation').value.toLowerCase().trim();
+            const service = document.getElementById('dealerService').value;
+            
+            let filtered = [...dealerData];
+            
+            // Filter by location (search in name, address, or city)
+            if (location) {
+                filtered = filtered.filter(dealer => 
+                    dealer.name.toLowerCase().includes(location) ||
+                    dealer.address.toLowerCase().includes(location) ||
+                    dealer.address.toLowerCase().includes(location.split(' ').pop()) // Check city
+                );
+            }
+            
+            // Filter by service
+            if (service && service !== 'all') {
+                filtered = filtered.filter(dealer => 
+                    dealer.services.includes(service)
+                );
+            }
+            
+            // Sort by distance
+            filtered.sort((a, b) => a.distance - b.distance);
+            
+            filteredDealers = filtered;
+            displayDealers(filtered);
+        }
+
+        function displayDealers(dealers) {
+            const resultsContainer = document.getElementById('dealerResults');
+            
+            if (dealers.length === 0) {
+                resultsContainer.innerHTML = '<div class="no-dealers">No dealers found matching your criteria. Please try different search terms.</div>';
+                return;
+            }
+            
+            const dealersHTML = dealers.map(dealer => `
+                <div class="dealer-card">
+                    <div class="dealer-name">${dealer.name}</div>
+                    <div class="dealer-badges">
+                        ${dealer.badges.map(badge => `<span class="dealer-badge">${badge}</span>`).join('')}
+                    </div>
+                    <div class="dealer-info">
+                        <strong>Address:</strong>
+                        ${dealer.address}
+                        <br><br>
+                        <strong>Phone:</strong> ${dealer.phone}
+                        <br>
+                        <strong>Email:</strong> ${dealer.email}
+                        <br>
+                        <strong>Hours:</strong> ${dealer.hours}
+                        <br><br>
+                        <strong>Services:</strong> ${dealer.services.map(s => s.charAt(0).toUpperCase() + s.slice(1)).join(', ')}
+                        <br>
+                        <div class="dealer-distance">${dealer.distance} miles away</div>
+                    </div>
+                    <div class="dealer-actions">
+                        <a href="tel:${dealer.phone}" class="dealer-btn">📞 Call</a>
+                        <a href="mailto:${dealer.email}?subject=Rolls-Royce Inquiry" class="dealer-btn">✉️ Email</a>
+                        <a href="${dealer.website}" target="_blank" class="dealer-btn">🌐 Visit</a>
+                        <button class="dealer-btn" onclick="getDirections('${dealer.address.replace(/'/g, '\\\'')}')"">🗺️ Directions</button>
+                    </div>
+                </div>
+            `).join('');
+            
+            resultsContainer.innerHTML = `<div class="dealer-grid">${dealersHTML}</div>`;
+        }
+
+        function getDirections(address) {
+            const encodedAddress = encodeURIComponent(address);
+            const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodedAddress}`;
+            window.open(mapsUrl, '_blank');
+        }
+
+        // Configuration Modal functions
+        function openLoadModal() {
+            document.getElementById('loadModal').style.display = 'block';
+            document.getElementById('configIdInput').focus();
+        }
+
+        function closeLoadModal() {
+            document.getElementById('loadModal').style.display = 'none';
+            document.getElementById('configIdInput').value = '';
+        }
+
+        // Load configuration
+        async function loadConfiguration() {
+            const configId = document.getElementById('configIdInput').value.trim();
+            if (!configId) {
+                alert('Please enter a configuration ID');
+                return;
+            }
+
+            // Simulate loading configuration (in real app, this would call an API)
+            try {
+                // Simulate API call delay
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                
+                // Mock successful load
+                if (configId.startsWith('RR_CONFIG_')) {
+                    const mockConfig = {
+                        model: 'phantom',
+                        basePrice: 363600,
+                        color: 'blue',
+                        options: {
+                            color: 2500,
+                            grille: 1500,
+                            starlight: 8500,
+                            wheels: 4000
+                        },
+                        totalPrice: 380100
+                    };
+                    
+                    currentConfig = mockConfig;
+                    
+                    document.getElementById('selectedModel').textContent = mockConfig.model.toUpperCase();
+                    updateCarPreview();
+                    updateTotalPrice();
+                    
+                    showSection('configure');
+                    setTimeout(() => showConfigPanel('exterior'), 100);
+                    
+                    closeLoadModal();
+                    alert(`Configuration loaded successfully!\nModel: ${mockConfig.model.toUpperCase()}\nTotal: £${mockConfig.totalPrice.toLocaleString()}`);
+                } else {
+                    alert('Configuration not found. Please check your ID and try again.');
+                }
+            } catch (error) {
+                alert('Error loading configuration. Please try again.');
+            }
+        }
+
+        // Show/hide sections
+        function showSection(section) {
+            document.querySelectorAll('.hero, .models-section, .config-section').forEach(s => {
+                s.style.display = 'none';
+                s.classList.remove('active');
+            });
+
+            if (section === 'home') {
+                document.querySelector('.hero').style.display = 'flex';
+            } else if (section === 'models') {
+                document.querySelector('.models-section').style.display = 'block';
+                document.querySelector('.models-section').classList.add('active');
+            } else if (section === 'configure') {
+                document.querySelector('.config-section').style.display = 'block';
+                document.querySelector('.config-section').classList.add('active');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Select model
+        function selectModel(model, basePrice) {
+            currentConfig.model = model;
+            currentConfig.basePrice = basePrice;
+            currentConfig.totalPrice = basePrice;
+            currentConfig.options = {};
+
+            document.getElementById('selectedModel').textContent = model.toUpperCase().replace('-', ' ');
+            updateCarPreview();
+            updateTotalPrice();
+            showSection('configure');
+            
+            setTimeout(() => showConfigPanel('exterior'), 100);
+        }
+
+        // Show configuration panel
+        function showConfigPanel(panel) {
+            document.querySelectorAll('.config-options li').forEach(li => {
+                li.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            const controls = document.getElementById('configControls');
+            
+            const panelTemplates = {
+                exterior: `
+                    <div class="control-group">
+                        <h3>Paint Finish</h3>
+                        <div class="color-options">
+                            <div class="color-option red ${currentConfig.color === 'red' ? 'selected' : ''}" onclick="selectColor('red', 0)" title="Magma Red"></div>
+                            <div class="color-option blue ${currentConfig.color === 'blue' ? 'selected' : ''}" onclick="selectColor('blue', 2500)" title="Peacock Blue"></div>
+                            <div class="color-option black ${currentConfig.color === 'black' ? 'selected' : ''}" onclick="selectColor('black', 1800)" title="Diamond Black"></div>
+                            <div class="color-option white ${currentConfig.color === 'white' ? 'selected' : ''}" onclick="selectColor('white', 0)" title="Arctic White"></div>
+                            <div class="color-option silver ${currentConfig.color === 'silver' ? 'selected' : ''}" onclick="selectColor('silver', 3200)" title="Silver Satin"></div>
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <h3>Grille Finish</h3>
+                        <select class="config-select" onchange="updateOption('grille', this.value)">
+                            <option value="0">Chrome (Standard)</option>
+                            <option value="1500">Black Chrome (+£1,500)</option>
+                            <option value="3000">24k Gold Plated (+£3,000)</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <h3>Coach Line</h3>
+                        <select class="config-select" onchange="updateOption('coachLine', this.value)">
+                            <option value="0">No Coach Line</option>
+                            <option value="800">Single Coach Line (+£800)</option>
+                            <option value="1200">Double Coach Line (+£1,200)</option>
+                            <option value="2500">Bespoke Design (+£2,500)</option>
+                        </select>
+                    </div>
+                `,
+                interior: `
+                    <div class="control-group">
+                        <h3>Leather Type</h3>
+                        <select class="config-select" onchange="updateOption('leather', this.value)">
+                            <option value="0">Standard Leather</option>
+                            <option value="5000">Premium Leather (+£5,000)</option>
+                            <option value="12000">Bespoke Leather (+£12,000)</option>
+                            <option value="25000">Exotic Leather (+£25,000)</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <h3>Starlight Headliner</h3>
+                        <label class="config-checkbox">
+                            <input type="checkbox" onchange="updateOption('starlight', this.checked ? 8500 : 0)">
+                            Add Starlight Headliner (+£8,500)
+                        </label>
+                    </div>
+                    <div class="control-group">
+                        <h3>Wood Veneer</h3>
+                        <select class="config-select" onchange="updateOption('veneer', this.value)">
+                            <option value="0">Piano Black (Standard)</option>
+                            <option value="3500">Walnut Burr (+£3,500)</option>
+                            <option value="5000">Rosewood (+£5,000)</option>
+                            <option value="8000">Mother of Pearl (+£8,000)</option>
+                        </select>
+                    </div>
+                `,
+                wheels: `
+                    <div class="control-group">
+                        <h3>Wheel Design</h3>
+                        <select class="config-select" onchange="updateOption('wheels', this.value)">
+                            <option value="0">21" Disc Wheels (Standard)</option>
+                            <option value="2500">22" Multi-Spoke (+£2,500)</option>
+                            <option value="4000">22" Forged Alloy (+£4,000)</option>
+                            <option value="8000">Bespoke Design (+£8,000)</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <h3>Tire Options</h3>
+                        <label class="config-checkbox">
+                            <input type="checkbox" onchange="updateOption('runFlat', this.checked ? 1500 : 0)">
+                            Run-Flat Tires (+£1,500)
+                        </label>
+                        <label class="config-checkbox">
+                            <input type="checkbox" onchange="updateOption('whitewalls', this.checked ? 800 : 0)">
+                            Whitewall Tires (+£800)
+                        </label>
+                    </div>
+                `,
+                engine: `
+                    <div class="control-group">
+                        <h3>Engine Options</h3>
+                        <select class="config-select" onchange="updateOption('engine', this.value)">
+                            <option value="0">6.75L V12 (Standard)</option>
+                            <option value="15000">Enhanced Performance (+£15,000)</option>
+                            <option value="25000">Black Badge Performance (+£25,000)</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <h3>Exhaust System</h3>
+                        <select class="config-select" onchange="updateOption('exhaust', this.value)">
+                            <option value="0">Standard Exhaust</option>
+                            <option value="3500">Sport Exhaust (+£3,500)</option>
+                            <option value="6000">Active Exhaust (+£6,000)</option>
+                        </select>
+                    </div>
+                `,
+                technology: `
+                    <div class="control-group">
+                        <h3>Infotainment</h3>
+                        <label class="config-checkbox">
+                            <input type="checkbox" onchange="updateOption('rearEntertainment', this.checked ? 12000 : 0)">
+                            Rear Seat Entertainment (+£12,000)
+                        </label>
+                        <label class="config-checkbox">
+                            <input type="checkbox" onchange="updateOption('premiumAudio', this.checked ? 8500 : 0)">
+                            Bespoke Audio System (+£8,500)
+                        </label>
+                    </div>
+                    <div class="control-group">
+                        <h3>Driver Assistance</h3>
+                        <label class="config-checkbox">
+                            <input type="checkbox" onchange="updateOption('driverAssist', this.checked ? 5000 : 0)">
+                            Advanced Driver Assistance (+£5,000)
+                        </label>
+                        <label class="config-checkbox">
+                            <input type="checkbox" onchange="updateOption('nightVision', this.checked ? 3500 : 0)">
+                            Night Vision (+£3,500)
+                        </label>
+                    </div>
+                `,
+                bespoke: `
+                    <div class="control-group">
+                        <h3>Bespoke Options</h3>
+                        <p style="color: #94a3b8; margin-bottom: 15px; font-size: 0.9rem;">Create your unique Rolls-Royce with our bespoke commissioning service.</p>
+                        <select class="config-select" onchange="updateOption('bespoke', this.value)">
+                            <option value="0">No Bespoke Options</option>
+                            <option value="50000">Bespoke Interior Package (+£50,000)</option>
+                            <option value="75000">Full Bespoke Commission (+£75,000)</option>
+                            <option value="150000">Coachbuilt Bespoke (+£150,000)</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <h3>Special Features</h3>
+                        <label class="config-checkbox">
+                            <input type="checkbox" onchange="updateOption('champagneCooler', this.checked ? 15000 : 0)">
+                            Champagne Cooler (+£15,000)
+                        </label>
+                        <label class="config-checkbox">
+                            <input type="checkbox" onchange="updateOption('picnicTables', this.checked ? 8000 : 0)">
+                            Picnic Tables (+£8,000)
+                        </label>
+                        <label class="config-checkbox">
+                            <input type="checkbox" onchange="updateOption('umbrellas', this.checked ? 2500 : 0)">
+                            Bespoke Umbrellas (+£2,500)
+                        </label>
+                    </div>
+                `
+            };
+            
+            controls.innerHTML = panelTemplates[panel] || panelTemplates.exterior;
+            restoreOptionValues(panel);
+        }
+
+        // Select color
+        function selectColor(color, price) {
+            currentConfig.color = color;
+            currentConfig.options.color = parseInt(price);
+            
+            document.querySelectorAll('.color-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            event.target.classList.add('selected');
+            
+            updateCarPreview();
+            updateTotalPrice();
+        }
+
+        // Update option
+        function updateOption(option, value) {
+            currentConfig.options[option] = parseInt(value) || 0;
+            updateTotalPrice();
+        }
+
+        // Update car preview
+        function updateCarPreview() {
+            const preview = document.getElementById('carPreview');
+            const selectedModel = document.getElementById('selectedModel');
+            
+            if (currentConfig.color && carColors[currentConfig.color]) {
+                preview.style.background = carColors[currentConfig.color];
+            }
+            
+            selectedModel.textContent = currentConfig.model.toUpperCase().replace('-', ' ');
+        }
+
+        // Update total price
+        function updateTotalPrice() {
+            let optionsTotal = 0;
+            Object.values(currentConfig.options).forEach(price => {
+                optionsTotal += parseInt(price) || 0;
+            });
+            
+            currentConfig.totalPrice = currentConfig.basePrice + optionsTotal;
+            
+            document.getElementById('totalPrice').textContent = `£${currentConfig.totalPrice.toLocaleString()}`;
+            
+            const breakdown = document.getElementById('priceBreakdown');
+            breakdown.innerHTML = `
+                Base Price: £${currentConfig.basePrice.toLocaleString()}<br>
+                Options: £${optionsTotal.toLocaleString()}
+            `;
+        }
+
+        // Restore option values
+        function restoreOptionValues(panel) {
+            setTimeout(() => {
+                document.querySelectorAll('.config-select').forEach(select => {
+                    const option = select.getAttribute('onchange').match(/updateOption\('(.+?)'/);
+                    if (option && currentConfig.options[option[1]]) {
+                        select.value = currentConfig.options[option[1]];
+                    }
+                });
+                
+                document.querySelectorAll('.config-checkbox input[type="checkbox"]').forEach(checkbox => {
+                    const onchange = checkbox.getAttribute('onchange');
+                    const option = onchange.match(/updateOption\('(.+?)'/);
+                    if (option && currentConfig.options[option[1]] > 0) {
+                        checkbox.checked = true;
+                    }
+                });
+                
+                if (panel === 'exterior') {
+                    document.querySelectorAll('.color-option').forEach(colorOpt => {
+                        if (colorOpt.classList.contains(currentConfig.color)) {
+                            colorOpt.classList.add('selected');
+                        }
+                    });
+                }
+            }, 50);
+        }
+
+        // Save configuration
+        async function saveConfiguration() {
+            const saveBtn = document.getElementById('saveBtn');
+            const originalText = saveBtn.textContent;
+            
+            try {
+                saveBtn.textContent = 'SAVING...';
+                saveBtn.disabled = true;
+                
+                // Simulate API call
+                await new Promise(resolve => setTimeout(resolve, 1500));
+                
+                const configId = `RR_CONFIG_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+                
+                alert(`Configuration saved successfully!\n\nReference: ${configId}\nModel: ${currentConfig.model.toUpperCase()}\nTotal Price: £${currentConfig.totalPrice.toLocaleString()}\n\nSave this reference ID to load your configuration later.`);
+                
+            } catch (error) {
+                alert('Error saving configuration. Please try again.');
+            } finally {
+                saveBtn.textContent = originalText;
+                saveBtn.disabled = false;
+            }
+        }
+
+        // Request quote - SIMPLE VERSION
+        async function requestQuote() {
+            const quoteBtn = document.getElementById('quoteBtn');
+            const originalText = quoteBtn.textContent;
+            
+            try {
+                quoteBtn.textContent = 'SUBMITTING...';
+                quoteBtn.disabled = true;
+                
+                const customerName = prompt('Please enter your full name:');
+                if (!customerName) {
+                    alert('Name is required for quote requests.');
+                    return;
+                }
+                
+                const customerEmail = prompt('Please enter your email address:');
+                if (!customerEmail || !customerEmail.includes('@')) {
+                    alert('Valid email is required for quote requests.');
+                    return;
+                }
+                
+                const customerPhone = prompt('Please enter your phone number (optional):') || '';
+                
+                // Build options list
+                let optionsList = '';
+                for (let [key, value] of Object.entries(currentConfig.options)) {
+                    if (value > 0) {
+                        optionsList += `- ${key.replace(/_/g, ' ')}: £${value.toLocaleString()}\n`;
+                    }
+                }
+                
+                // Simple form data
+                const formData = new FormData();
+                formData.append('name', customerName);
+                formData.append('email', customerEmail);
+                formData.append('phone', customerPhone);
+                formData.append('model', currentConfig.model);
+                formData.append('color', currentConfig.color || 'Not selected');
+                formData.append('basePrice', currentConfig.basePrice);
+                formData.append('totalPrice', currentConfig.totalPrice);
+                formData.append('options', optionsList);
+                
+                // Send to simple PHP file
+                const response = await fetch('send_quote.php', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                // Check if response is ok
+                if (!response.ok) {
+                    throw new Error(`Server error: ${response.status}`);
+                }
+                
+                const result = await response.json();
+                console.log('Server response:', result); // Debug
+                
+                if (result.success) {
+                    let message = `✅ Quote request submitted successfully!\n\nQuote ID: ${result.quoteId}\nCustomer: ${customerName}\nModel: ${currentConfig.model.toUpperCase()}\nTotal Price: £${currentConfig.totalPrice.toLocaleString()}\n\n`;
+                    
+                    if (result.emailSent) {
+                        message += `📧 Confirmation email sent to: ${customerEmail}\n\n`;
+                    } else {
+                        message += `⚠️ Email not sent (check email configuration)\n\n`;
+                    }
+                    
+                    if (result.dbSaved) {
+                        message += `💾 Quote saved to database\n\n`;
+                    }
+                    
+                    message += `Our specialist will contact you within 24 hours.\n\nThank you for choosing Rolls-Royce!`;
+                    alert(message);
+                } else {
+                    alert(`⚠️ Error: ${result.error || result.message || 'Failed to send quote'}\n\nDebug info: ${JSON.stringify(result)}`);
+                }
+                
+            } catch (error) {
+                console.error('Quote request error:', error);
+                alert(`❌ Error submitting quote request.\n\nError: ${error.message}\n\nPlease check:\n1. Is Apache running?\n2. Is send_quote.php accessible?\n3. Check browser console (F12) for details`);
+            } finally {
+                quoteBtn.textContent = originalText;
+                quoteBtn.disabled = false;
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('home');
+            updateTotalPrice();
+            
+            // Initialize dealer search on modal open
+            displayDealers(dealerData);
+        });
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const loadModal = document.getElementById('loadModal');
+            const dealerModal = document.getElementById('dealerModal');
+            
+            if (event.target == loadModal) {
+                closeLoadModal();
+            }
+            if (event.target == dealerModal) {
+                closeDealerModal();
+            }
+        }
+
+        // Enter key support in modals
+        document.getElementById('configIdInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                loadConfiguration();
+            }
+        });
+        
+        document.getElementById('dealerLocation').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchDealers();
+            }
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeLoadModal();
+                closeDealerModal();
+            }
+            
+            // Quick navigation shortcuts
+            if (e.ctrlKey || e.metaKey) {
+                switch(e.key) {
+                    case '1':
+                        e.preventDefault();
+                        showSection('home');
+                        break;
+                    case '2':
+                        e.preventDefault();
+                        showSection('models');
+                        break;
+                    case '3':
+                        e.preventDefault();
+                        if (document.querySelector('.config-section').style.display !== 'none') {
+                            showSection('configure');
+                        }
+                        break;
+                    case 'd':
+                        e.preventDefault();
+                        openDealerModal();
+                        break;
+                    case 'l':
+                        e.preventDefault();
+                        openLoadModal();
+                        break;
+                }
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add loading states for better UX
+        function showLoadingState(element, text = 'Loading...') {
+            const originalText = element.textContent;
+            element.textContent = text;
+            element.disabled = true;
+            element.style.opacity = '0.7';
+            
+            return () => {
+                element.textContent = originalText;
+                element.disabled = false;
+                element.style.opacity = '1';
+            };
+        }
+
+        // Enhanced error handling
+        window.addEventListener('error', function(e) {
+            console.error('Application error:', e.error);
+            // In production, you might want to send this to an error tracking service
+        });
+
+        // Add some interactive features for better engagement
+        let dealerSearchTimeout;
+        document.getElementById('dealerLocation').addEventListener('input', function() {
+            clearTimeout(dealerSearchTimeout);
+            dealerSearchTimeout = setTimeout(() => {
+                if (this.value.length > 2) {
+                    searchDealers();
+                } else if (this.value.length === 0) {
+                    displayDealers(dealerData);
+                }
+            }, 300);
+        });
+
+        // Add animation observer for scroll effects
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for scroll animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const animateElements = document.querySelectorAll('.model-card, .config-card');
+            animateElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+        });
+
+        // Add configuration validation
+        function validateConfiguration() {
+            if (!currentConfig.model) {
+                alert('Please select a model before proceeding.');
+                return false;
+            }
+            return true;
+        }
+
+        // Enhanced save with validation
+        const originalSave = saveConfiguration;
+        saveConfiguration = function() {
+            if (!validateConfiguration()) return;
+            originalSave();
+        };
+
+        // Enhanced quote request with validation
+        const originalQuote = requestQuote;
+        requestQuote = function() {
+            if (!validateConfiguration()) return;
+            originalQuote();
+        };
+
+        // Add helpful tooltips (basic implementation)
+        function addTooltip(element, text) {
+            element.setAttribute('title', text);
+            element.style.position = 'relative';
+        }
+
+        // Add dealer favorites functionality
+        let favoriteDesalers = JSON.parse(localStorage.getItem('favoriteRRDealers') || '[]');
+
+        function toggleDealerFavorite(dealerId) {
+            const index = favoriteDesalers.indexOf(dealerId);
+            if (index > -1) {
+                favoriteDesalers.splice(index, 1);
+            } else {
+                favoriteDesalers.push(dealerId);
+            }
+            localStorage.setItem('favoriteRRDealers', JSON.stringify(favoriteDesalers));
+            // Refresh dealer display to show updated favorite status
+            displayDealers(filteredDealers);
+        }
+
+        console.log('Rolls-Royce Motor Cars Website Loaded Successfully');
+        console.log('Keyboard Shortcuts:');
+        console.log('- Ctrl/Cmd + 1: Home');
+        console.log('- Ctrl/Cmd + 2: Models');
+        console.log('- Ctrl/Cmd + 3: Configure');
+        console.log('- Ctrl/Cmd + D: Find Dealer');
+        console.log('- Ctrl/Cmd + L: Load Configuration');
+        console.log('- Escape: Close Modals');
+    </script>
+</body>
+</html>

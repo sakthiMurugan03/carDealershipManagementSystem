@@ -1,0 +1,114 @@
+═══════════════════════════════════════════════════════════════
+              HOW THE EMAIL SYSTEM WORKS (SIMPLE!)
+═══════════════════════════════════════════════════════════════
+
+STEP 1: User Requests Quote
+────────────────────────────
+User on website:
+  ↓
+  Configures car (model, color, options)
+  ↓
+  Clicks "Request Quote" button
+  ↓
+  Enters: Name, Email, Phone
+
+
+STEP 2: JavaScript Sends Data
+──────────────────────────────
+showroom.html (JavaScript):
+  ↓
+  Collects all data
+  ↓
+  Creates FormData with:
+    - name
+    - email
+    - phone
+    - model
+    - color
+    - basePrice
+    - totalPrice
+    - options
+  ↓
+  Sends POST request to: send_quote.php
+
+
+STEP 3: PHP Sends Email
+────────────────────────
+send_quote.php:
+  ↓
+  Receives data
+  ↓
+  Generates Quote ID (e.g., RR20250123)
+  ↓
+  Builds email message with all details
+  ↓
+  Calls: mail($email, $subject, $message)
+  ↓
+  Saves to database (quotes table)
+  ↓
+  Returns: {success: true, quoteId: "RR20250123"}
+
+
+STEP 4: User Gets Confirmation
+───────────────────────────────
+showroom.html:
+  ↓
+  Shows success alert with Quote ID
+  ↓
+  Customer receives email in inbox! ✅
+
+
+═══════════════════════════════════════════════════════════════
+
+EMAIL CONTENT EXAMPLE:
+──────────────────────
+To: 71762305054@cit.edu.in
+Subject: Your Rolls-Royce Quote - RR20250123
+
+Dear John Smith,
+
+Thank you for your interest in Rolls-Royce Motor Cars.
+
+QUOTE DETAILS:
+================
+Quote ID: RR20250123
+Model: PHANTOM
+Base Price: £363,600
+Color: Midnight Sapphire
+
+Selected Options:
+- leather: £12,000
+- starlight: £9,000
+
+TOTAL PRICE: £384,600
+
+Our specialist will contact you within 24 hours.
+This quote is valid for 30 days.
+
+Best regards,
+Rolls-Royce Motor Cars Team
+
+═══════════════════════════════════════════════════════════════
+
+CODE FLOW:
+──────────
+
+showroom.html (Line 2233-2296):
+  → requestQuote() function
+  → Collects user input
+  → Sends to send_quote.php
+
+send_quote.php (All 75 lines):
+  → Receives POST data
+  → Generates Quote ID
+  → Sends email via mail()
+  → Saves to database
+  → Returns JSON response
+
+═══════════════════════════════════════════════════════════════
+
+THAT'S IT! SIMPLE AND CLEAN!
+No complicated libraries, no extra dependencies.
+Just PHP's built-in mail() function.
+
+═══════════════════════════════════════════════════════════════
